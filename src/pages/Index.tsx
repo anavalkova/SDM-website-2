@@ -16,8 +16,8 @@ const audienceIcons = [Building, Rocket, Landmark];
 const copy = {
   bg: {
     badge: "SAF-T · Сметкоплан по НСС · ДДС отчетност",
-    titleA: "Въвеждате веднъж.",
-    titleB: "Декларациите са готови.",
+    titleA: "Всичко започва с",
+    titleB: "правилните данни.",
     lead: "Издавате фактурата в SDM или качвате покупката като PDF, а системата съставя статията, попълва дневниците за ДДС и изготвя справка-декларацията, VIES и месечния SAF-T файл. Облачно счетоводство по НСС, с отделна база данни за всеки клиент.",
     ctaPrimary: "Свържете се с нас",
     ctaSecondary: "Разгледайте функциите",
@@ -83,8 +83,8 @@ const copy = {
   },
   en: {
     badge: "SAF-T · Local chart of accounts · VAT reporting",
-    titleA: "Enter it once.",
-    titleB: "Your returns are ready.",
+    titleA: "It all starts with",
+    titleB: "the right data.",
     lead: "Issue the invoice in SDM or upload a purchase as a PDF, and the system writes the entry, fills in the VAT journals and prepares the VAT return, the VIES declaration and the monthly SAF-T file. Cloud accounting under the local standards, with a separate database for every customer.",
     ctaPrimary: "Contact us",
     ctaSecondary: "Explore the features",
