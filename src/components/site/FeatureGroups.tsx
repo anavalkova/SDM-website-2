@@ -56,7 +56,7 @@ const FeatureGroups = ({ groups, navLabel }: Props) => {
       </nav>
 
       <div className="space-y-6">
-        {groups.map(({ id, icon: Icon, title, intro, points }, i) => (
+        {groups.map(({ id, icon: Icon, title, intro, points, shot }, i) => (
           <article
             key={id}
             id={id}
@@ -76,6 +76,14 @@ const FeatureGroups = ({ groups, navLabel }: Props) => {
                 </li>
               ))}
             </ul>
+            {shot && (
+              <img
+                src={shot}
+                alt={title}
+                loading="lazy"
+                className="mt-6 block h-auto w-full rounded-md border border-panel-border shadow-panel"
+              />
+            )}
           </article>
         ))}
       </div>

@@ -15,6 +15,11 @@ import {
   LucideIcon,
 } from "lucide-react";
 import type { Lang } from "@/i18n/LanguageProvider";
+import shotOrganization from "@/assets/shot-organization.webp";
+import shotChartOfAccounts from "@/assets/shot-chart-of-accounts.webp";
+import shotInvoice from "@/assets/shot-invoice.webp";
+import shotJournal from "@/assets/shot-journal.webp";
+import shotVatReturn from "@/assets/shot-vat-return.webp";
 
 /* ---------- Competitive advantages ---------- */
 
@@ -34,7 +39,7 @@ const advantageText: Record<Lang, Omit<Advantage, "icon">[]> = {
     },
     {
       title: "Архитектура и сигурност",
-      desc: "Данните на всеки клиент се пазят в отделна база данни, а не заедно с данните на други фирми. Достъпът е защитен, данните се архивират и се съхраняват в Европейския съюз.",
+      desc: "Всеки клиент работи в отделна среда (тенант) със собствена база данни, предназначена само за него. Данните на една фирма никога не стоят заедно с данните на друга, всяка база се архивира поотделно, а всичко се съхранява в Европейския съюз.",
     },
     {
       title: "Интуитивна и стабилна",
@@ -52,7 +57,7 @@ const advantageText: Record<Lang, Omit<Advantage, "icon">[]> = {
     },
     {
       title: "Architecture and security",
-      desc: "Each customer's data is kept in its own separate database, never mixed with other companies' data. Access is protected, and data is backed up and stored in the European Union.",
+      desc: "Every customer works in a separate environment (tenant) with its own database, dedicated to that customer only. One company's data never sits alongside another's, each database is backed up separately, and everything is stored in the European Union.",
     },
     {
       title: "Intuitive and stable",
@@ -72,21 +77,23 @@ export type FeatureGroup = {
   title: string;
   intro: string;
   points: string[];
+  /** Optional screenshot (test data only), shown full width under the points. */
+  shot?: string;
 };
 
-const groupMeta: { id: string; icon: LucideIcon }[] = [
-  { id: "organization", icon: Building2 },
+const groupMeta: Pick<FeatureGroup, "id" | "icon" | "shot">[] = [
+  { id: "organization", icon: Building2, shot: shotOrganization },
   { id: "counterparties", icon: Users },
   { id: "analytics", icon: Tags },
-  { id: "chart-of-accounts", icon: ListTree },
+  { id: "chart-of-accounts", icon: ListTree, shot: shotChartOfAccounts },
   { id: "opening-balances", icon: Scale },
   { id: "bank", icon: Landmark },
-  { id: "invoicing", icon: Receipt },
-  { id: "journals", icon: BookOpenCheck },
-  { id: "vat-reports", icon: BarChart3 },
+  { id: "invoicing", icon: Receipt, shot: shotInvoice },
+  { id: "journals", icon: BookOpenCheck, shot: shotJournal },
+  { id: "vat-reports", icon: BarChart3, shot: shotVatReturn },
 ];
 
-const groupText: Record<Lang, Omit<FeatureGroup, "id" | "icon">[]> = {
+const groupText: Record<Lang, Omit<FeatureGroup, "id" | "icon" | "shot">[]> = {
   bg: [
     {
       title: "Организация и период",

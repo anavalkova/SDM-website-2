@@ -6,11 +6,9 @@ import { useT } from "@/i18n/LanguageProvider";
 
 const copy = {
   bg: {
-    eyebrow: "За нас",
     heading: "За Smart Data Management",
     intro:
       "Създадохме SDM, защото искахме облачна система за счетоводство, фактуриране и управление, която наистина пасва на българската практика. Зад нея стои опит в счетоводни, административни и търговски процеси.",
-    storyEyebrow: "История",
     storyTitle: "Нашата история",
     storyParagraphs: [
       "Smart Data Management се роди от реален проблем: счетоводните кантори в България разчитат на остарели десктоп системи, изискващи локална инсталация и ИТ поддръжка, или на международни облачни инструменти, непригодени за НСС и НАП форматите.",
@@ -22,7 +20,6 @@ const copy = {
       ["100%", "Облачно · Без инсталация · Без архиви"],
       ["EU", "Данни в европейска инфраструктура · GDPR"],
     ],
-    missionEyebrow: "Мисия",
     missionTitle: "Нашата мисия",
     missionDescription:
       "Да направим съвременното счетоводство достъпно за всяка българска фирма, независимо от размера ѝ, със система, създадена с участието на практикуващи счетоводители.",
@@ -48,11 +45,9 @@ const copy = {
       "Екипът на SDM се състои от разработчици, счетоводители и консултанти с дългогодишен опит във финансовия сектор на България.",
   },
   en: {
-    eyebrow: "About us",
     heading: "About Smart Data Management",
     intro:
       "We built SDM because we wanted a cloud system for accounting, invoicing and management that really fits Bulgarian practice. Behind it is hands-on experience in accounting, administrative and business processes.",
-    storyEyebrow: "History",
     storyTitle: "Our story",
     storyParagraphs: [
       "Smart Data Management was born out of a real problem: accounting firms in Bulgaria rely on outdated desktop systems that require local installation and IT support, or on international cloud tools that aren't built for National Accounting Standards and NRA formats.",
@@ -64,7 +59,6 @@ const copy = {
       ["100%", "Cloud-based · No installation · No local backups"],
       ["EU", "Data on European infrastructure · GDPR"],
     ],
-    missionEyebrow: "Mission",
     missionTitle: "Our mission",
     missionDescription:
       "To make modern accounting accessible to every Bulgarian company, whatever its size, with a system built together with practising accountants.",
@@ -97,8 +91,7 @@ const About = () => {
     <Layout>
       <section className="bg-primary-dark">
         <div className="container py-10 lg:py-12">
-          <span className="eyebrow text-primary-foreground/55">{t.eyebrow}</span>
-          <h1 className="mt-2 max-w-3xl font-display text-3xl leading-tight text-primary-foreground">
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-primary-foreground">
             {t.heading}
           </h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-primary-foreground/75">
@@ -110,7 +103,7 @@ const About = () => {
       <section className="py-20">
         <div className="container grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <SectionHeading eyebrow={t.storyEyebrow} title={t.storyTitle} />
+            <SectionHeading title={t.storyTitle} />
             <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-muted-foreground">
               {t.storyParagraphs.map((p) => (
                 <p key={p}>{p}</p>
@@ -135,7 +128,6 @@ const About = () => {
         <div className="container">
           <SectionHeading
             align="center"
-            eyebrow={t.missionEyebrow}
             title={t.missionTitle}
             description={t.missionDescription}
           />

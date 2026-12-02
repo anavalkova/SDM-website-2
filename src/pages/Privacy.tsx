@@ -3,7 +3,6 @@ import { useT } from "@/i18n/LanguageProvider";
 
 const copy = {
   bg: {
-    eyebrow: "Правно",
     heading: "Политика за поверителност",
     updated: "Последна актуализация: февруари 2026 г.",
     sections: [
@@ -25,20 +24,19 @@ const copy = {
       },
       {
         t: "5. Вашите права",
-        d: "Съгласно GDPR имате право на достъп, коригиране, изтриване и преносимост на вашите лични данни. За да упражните тези права, пишете ни на privacy@smartdatamanagement.bg.",
+        d: "Съгласно GDPR имате право на достъп, коригиране, изтриване и преносимост на вашите лични данни. За да упражните тези права, пишете ни на info@sdata.bg.",
       },
       {
         t: "6. Бисквитки",
-        d: "Използваме задължителни бисквитки за поддържане на сесията и предпочитанията ви. Аналитичните бисквитки ни помагат да разберем как се използва сайтът. Можете да управлявате бисквитките от настройките на браузъра си.",
+        d: "Сайтът не използва бисквитки и не следи посещенията ви. Запазваме само избрания от вас език в браузъра ви, за да показваме сайта на него при следващо посещение.",
       },
       {
         t: "7. Контакт",
-        d: "За въпроси относно тази политика: privacy@smartdatamanagement.bg.",
+        d: "За въпроси относно тази политика: info@sdata.bg.",
       },
     ],
   },
   en: {
-    eyebrow: "Legal",
     heading: "Privacy Policy",
     updated: "Last updated: February 2026",
     sections: [
@@ -60,15 +58,15 @@ const copy = {
       },
       {
         t: "5. Your rights",
-        d: "Under GDPR you have the right to access, correct, delete and transfer your personal data. To exercise these rights, write to us at privacy@smartdatamanagement.bg.",
+        d: "Under GDPR you have the right to access, correct, delete and transfer your personal data. To exercise these rights, write to us at info@sdata.bg.",
       },
       {
         t: "6. Cookies",
-        d: "We use essential cookies to maintain your session and preferences. Analytics cookies help us understand how the site is used. You can manage cookies from your browser settings.",
+        d: "This site does not use cookies and does not track your visits. We only store the language you choose in your browser, so the site opens in that language next time.",
       },
       {
         t: "7. Contact",
-        d: "For questions about this policy: privacy@smartdatamanagement.bg.",
+        d: "For questions about this policy: info@sdata.bg.",
       },
     ],
   },
@@ -80,8 +78,7 @@ const Privacy = () => {
     <Layout>
       <section className="bg-primary-dark">
         <div className="container py-10">
-          <span className="eyebrow text-primary-foreground/55">{t.eyebrow}</span>
-          <h1 className="mt-2 font-display text-3xl text-primary-foreground">{t.heading}</h1>
+          <h1 className="font-display text-3xl text-primary-foreground">{t.heading}</h1>
           <p className="mt-4 text-sm text-primary-foreground/65">{t.updated}</p>
         </div>
       </section>

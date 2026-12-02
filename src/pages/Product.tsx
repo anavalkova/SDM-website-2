@@ -8,22 +8,19 @@ import { getAdvantages, getFeatureGroups } from "@/content/features";
 
 const copy = {
   bg: {
-    eyebrow: "Решения",
     title: "Фактуриране, счетоводство и ДДС в една система",
     lead: "Всеки документ въвеждате веднъж. От него системата съставя статията и попълва дневниците за ДДС и справките.",
-    advEyebrow: "Предимства",
     advTitle: "Какво отличава SDM",
     advDesc:
       "SDM е облачна счетоводна система за малки, растящи и по-големи фирми и за счетоводните кантори, които ги обслужват. В нея водите цялото текущо счетоводство на едно място и по българските стандарти: контрагенти, сметкоплан, фактури, банка, каса, ДДС и справки.",
-    activeEyebrow: "Налично сега",
     activeTitle: "Какво можете да правите в SDM",
-    activeDesc:
-      "Модулите са подредени в реда, в който обикновено започва работата: от създаването на организацията до първите документи и справки.",
     navLabel: "Модули",
     saftTitle: "SAF-T директно от системата",
-    saftText:
-      "SAF-T е новият месечен одитен файл, който фирмите подават към НАП. SDM го изготвя от въведените документи и записи, без отделна подготовка.",
-    soonEyebrow: "В разработка",
+    saftText: [
+      "SAF-T (Standard Audit File for Tax) е стандартен електронен файл, чрез който фирмата подава към НАП данните от счетоводството си: записите в главната книга, контрагентите, фактурите за продажби и покупки и плащанията. Файлът се подава всеки месец и улеснява данъчните проверки.",
+      "Задължението се въвежда поетапно. Започва с големите предприятия и постепенно обхваща средните, малките и микропредприятията. Затова е добре счетоводството да се води в система, която може да изготви файла, още преди задължението да стигне до вашата фирма.",
+      "SDM изготвя SAF-T файла от въведените документи и записи, без отделна подготовка и без пренабиране на данни.",
+    ],
     soonTitle: "Какво предстои",
     soonDesc: "Когато нов модул е готов, той се появява във вашата система. Не е нужно да прехвърляте данни или да настройвате нещо отначало.",
     upcoming: [
@@ -39,22 +36,19 @@ const copy = {
     ctaPrimary: "Свържете се с нас",
   },
   en: {
-    eyebrow: "Solutions",
     title: "Invoicing, accounting and VAT in one system",
     lead: "You enter each document once. From it the system writes the entry and fills in the VAT journals and the reports.",
-    advEyebrow: "Advantages",
     advTitle: "What sets SDM apart",
     advDesc:
       "SDM is a cloud accounting system for small, growing and larger companies and for the accounting firms that serve them. It covers all day-to-day bookkeeping in one place, following Bulgarian standards: counterparties, chart of accounts, invoices, bank, cash, VAT and reports.",
-    activeEyebrow: "Available now",
     activeTitle: "What you can do in SDM",
-    activeDesc:
-      "The modules are listed in the order work usually starts: from creating the organisation to the first documents and reports.",
     navLabel: "Modules",
     saftTitle: "SAF-T straight from the system",
-    saftText:
-      "SAF-T is the new monthly audit file that companies submit to the NRA. SDM produces it from the documents and entries you have entered, with no separate preparation.",
-    soonEyebrow: "In development",
+    saftText: [
+      "SAF-T (Standard Audit File for Tax) is a standard electronic file through which a company sends its accounting data to the NRA: general-ledger entries, counterparties, sales and purchase invoices and payments. It is submitted every month and makes tax audits easier.",
+      "The requirement is being introduced in stages. It starts with large enterprises and gradually extends to medium, small and micro enterprises. That is why it pays to keep your books in a system that can produce the file before the requirement reaches your company.",
+      "SDM produces the SAF-T file from the documents and entries you have entered, with no separate preparation and no retyping.",
+    ],
     soonTitle: "What's next",
     soonDesc: "When a new module is ready, it appears in your system. You don't need to move data or set anything up again.",
     upcoming: [
@@ -81,8 +75,7 @@ const Product = () => {
     <Layout>
       <section className="bg-primary-dark">
         <div className="container py-10 lg:py-12">
-          <span className="eyebrow text-primary-foreground/55">{t.eyebrow}</span>
-          <h1 className="mt-2 max-w-3xl font-display text-3xl leading-tight text-primary-foreground">{t.title}</h1>
+          <h1 className="max-w-3xl font-display text-3xl leading-tight text-primary-foreground">{t.title}</h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-primary-foreground/75">{t.lead}</p>
         </div>
       </section>
@@ -90,7 +83,7 @@ const Product = () => {
       {/* Competitive advantages */}
       <section className="py-20">
         <div className="container">
-          <SectionHeading eyebrow={t.advEyebrow} title={t.advTitle} description={t.advDesc} />
+          <SectionHeading title={t.advTitle} description={t.advDesc} />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {advantages.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="flex gap-4 border-t-[3px] border-brand bg-card p-7 shadow-panel">
@@ -110,7 +103,7 @@ const Product = () => {
       {/* Features by module */}
       <section id="modules" className="scroll-mt-16 bg-section py-20">
         <div className="container">
-          <SectionHeading eyebrow={t.activeEyebrow} title={t.activeTitle} description={t.activeDesc} />
+          <SectionHeading title={t.activeTitle} />
           <FeatureGroups groups={groups} navLabel={t.navLabel} />
         </div>
       </section>
@@ -119,14 +112,16 @@ const Product = () => {
         <div className="container">
           <div className="max-w-3xl border-l-[3px] border-brand pl-6">
             <h2 className="font-display text-2xl">{t.saftTitle}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{t.saftText}</p>
+            {t.saftText.map((p) => (
+              <p key={p} className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{p}</p>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="bg-section py-20">
         <div className="container">
-          <SectionHeading eyebrow={t.soonEyebrow} title={t.soonTitle} description={t.soonDesc} />
+          <SectionHeading title={t.soonTitle} description={t.soonDesc} />
           <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {t.upcoming.map(([title, desc]) => (
               <div key={title}>

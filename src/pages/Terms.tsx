@@ -3,7 +3,6 @@ import { useT } from "@/i18n/LanguageProvider";
 
 const copy = {
   bg: {
-    eyebrow: "Правно",
     heading: "Общи условия",
     updated: "Последна актуализация: февруари 2026 г.",
     sections: [
@@ -42,7 +41,6 @@ const copy = {
     ],
   },
   en: {
-    eyebrow: "Legal",
     heading: "Terms of Service",
     updated: "Last updated: February 2026",
     sections: [
@@ -88,8 +86,7 @@ const Terms = () => {
     <Layout>
       <section className="bg-primary-dark">
         <div className="container py-10">
-          <span className="eyebrow text-primary-foreground/55">{t.eyebrow}</span>
-          <h1 className="mt-2 font-display text-3xl text-primary-foreground">{t.heading}</h1>
+          <h1 className="font-display text-3xl text-primary-foreground">{t.heading}</h1>
           <p className="mt-4 text-sm text-primary-foreground/65">{t.updated}</p>
         </div>
       </section>

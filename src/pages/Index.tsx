@@ -3,26 +3,24 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import SectionHeading from "@/components/site/SectionHeading";
 import ModuleCard from "@/components/site/ModuleCard";
-import TrustBar from "@/components/site/TrustBar";
 import CtaBand from "@/components/site/CtaBand";
+import HeroFlow from "@/components/site/HeroFlow";
 import { useLang, useT } from "@/i18n/LanguageProvider";
 import { getModules } from "@/content/modules";
 import heroBg from "@/assets/hero-bg-light.jpg";
-import { ListTree, Workflow, Euro, SearchCheck, ShieldCheck, Cloud, Rocket, Building, Landmark } from "lucide-react";
+import { ListTree, Workflow, FileCheck2, SearchCheck, ShieldCheck, Cloud, Rocket, Building, Landmark } from "lucide-react";
 
-const reasonIcons = [ListTree, Workflow, Euro, SearchCheck, ShieldCheck, Cloud];
+const reasonIcons = [ListTree, Workflow, FileCheck2, SearchCheck, ShieldCheck, Cloud];
 const audienceIcons = [Building, Rocket, Landmark];
 
 const copy = {
   bg: {
-    badge: "Работи в евро · Сметкоплан по НСС · ДДС отчетност",
-    titleA: "Всичко започва с",
-    titleB: "правилните данни.",
-    lead: "Издавате фактура и системата сама съставя статията, попълва дневника за продажбите и подготвя данните за справка-декларацията. Работите в браузъра, по българските счетоводни стандарти.",
+    badge: "SAF-T · Сметкоплан по НСС · ДДС отчетност",
+    titleA: "Въвеждате веднъж.",
+    titleB: "Декларациите са готови.",
+    lead: "Издавате фактурата в SDM или качвате покупката като PDF, а системата съставя статията, попълва дневниците за ДДС и изготвя справка-декларацията, VIES и месечния SAF-T файл. Облачно счетоводство по НСС, с отделна база данни за всеки клиент.",
     ctaPrimary: "Свържете се с нас",
     ctaSecondary: "Разгледайте функциите",
-    note: "Без инсталация · Помагаме ви с настройката",
-    flowEyebrow: "Стъпка по стъпка",
     flowTitle: "Как протича работата",
     flow: [
       ["Настройвате фирмата", "Създавате фискалната година и получавате готов сметкоплан по НСС, журнали и аналитичности. Остава само да ги прегледате и допълните."],
@@ -30,16 +28,18 @@ const copy = {
       ["Осчетоводявате", "Когато документът е готов, го осчетоводявате и той веднага се отразява в главната книга, справките и дневника за ДДС."],
       ["Подготвяте декларациите", "Справката-декларация по ЗДДС, VIES декларацията и месечният SAF-T файл се изготвят от въведените документи, без да пренабирате данни."],
     ],
-    modulesEyebrow: "Модули",
     modulesTitle: "Какво включва системата",
-    modulesDesc: "Фактурите, журналите, справките и ДДС отчетността ползват едни и същи записи, затова всеки документ се въвежда само веднъж.",
-    whyEyebrow: "Защо SDM",
     whyTitle: "С какво SDM улеснява работата",
-    whyDesc:
-      "Много фирми работят с настолни програми, които трябва да се инсталират и поддържат, или с чуждестранни системи, които не са съобразени с НСС и НАП. SDM е облачна система, създадена за българската счетоводна практика.",
-    audienceEyebrow: "За кого",
+    isoTitle: "Вашите данни са само ваши",
+    isoDesc:
+      "Всеки клиент на SDM получава отделна среда (тенант) със собствена база данни, предназначена само за него. Данните ви не стоят в обща база заедно с данните на други фирми.",
+    isoPoints: [
+      ["Пълно разделяне", "Данните на една фирма не се смесват с данните на друга. Проблем при друг клиент не може да засегне вашата база."],
+      ["Само оторизиран достъп", "До базата имат достъп само потребителите, които сте оторизирали. С роли и права определяте кой какво вижда и прави."],
+      ["Отделни резервни копия", "Вашата база се архивира самостоятелно и при нужда може да бъде възстановена, без това да засяга други клиенти."],
+      ["Данни в ЕС", "Базата се съхранява в дата центрове в Европейския съюз, в съответствие с GDPR."],
+    ],
     audienceTitle: "За кого е SDM",
-    audienceDesc: "За собственици и финансови екипи, които искат да знаят състоянието на фирмата във всеки момент, а не чак след месечното приключване.",
     reasons: [
       {
         title: "Не започвате от нулата",
@@ -50,8 +50,8 @@ const copy = {
         desc: "Издадената фактура се записва и като статия в главната книга, и като ред в дневника за продажбите. Не е нужно да я експортирате или да я въвеждате отново.",
       },
       {
-        title: "Работи в евро",
-        desc: "При създаване на нова година основната валута е евро. Документите в друга валута въвеждате с курс, а сумите се пазят и в двете валути.",
+        title: "Готови за SAF-T",
+        desc: "Месечният SAF-T файл за НАП се изготвя от документите, които вече сте въвели. Когато задължението стигне до вашата фирма, няма да ви трябва отделна програма или ръчна подготовка.",
       },
       {
         title: "Всяка сума се проследява",
@@ -82,14 +82,12 @@ const copy = {
     ],
   },
   en: {
-    badge: "Works in euro · Local chart of accounts · VAT reporting",
-    titleA: "It all starts with",
-    titleB: "the right data.",
-    lead: "Issue an invoice and the system writes the entry, fills in the sales VAT journal and prepares the data for your VAT return. It runs in the browser and follows the Bulgarian accounting standards.",
+    badge: "SAF-T · Local chart of accounts · VAT reporting",
+    titleA: "Enter it once.",
+    titleB: "Your returns are ready.",
+    lead: "Issue the invoice in SDM or upload a purchase as a PDF, and the system writes the entry, fills in the VAT journals and prepares the VAT return, the VIES declaration and the monthly SAF-T file. Cloud accounting under the local standards, with a separate database for every customer.",
     ctaPrimary: "Contact us",
     ctaSecondary: "Explore the features",
-    note: "No installation · We help you set up",
-    flowEyebrow: "Step by step",
     flowTitle: "How the work goes",
     flow: [
       ["Set up the company", "Create the financial year and you get a ready chart of accounts, journals and analytics. All that is left is to review and extend them."],
@@ -97,16 +95,18 @@ const copy = {
       ["Post", "When a document is ready, you post it and it shows up straight away in the general ledger, the reports and the VAT journal."],
       ["Prepare the returns", "The VAT return, the VIES declaration and the monthly SAF-T file are prepared from the documents you entered, with no retyping."],
     ],
-    modulesEyebrow: "Modules",
     modulesTitle: "What the system covers",
-    modulesDesc: "Invoicing, journals, reports and VAT reporting all use the same records, so each document is entered only once.",
-    whyEyebrow: "Why SDM",
     whyTitle: "How SDM makes the work easier",
-    whyDesc:
-      "Many companies use desktop programs that have to be installed and maintained, or foreign systems that don't follow the local standards or the NRA. SDM is a cloud system made for Bulgarian accounting practice.",
-    audienceEyebrow: "Who it's for",
+    isoTitle: "Your data is yours alone",
+    isoDesc:
+      "Every SDM customer gets a separate environment (tenant) with its own database, dedicated to that customer only. Your data never sits in a shared database alongside other companies' data.",
+    isoPoints: [
+      ["Complete separation", "One company's data is never mixed with another's. A problem with another customer cannot affect your database."],
+      ["Authorised access only", "Only the users you have authorised can access the database. Roles and permissions decide who sees and does what."],
+      ["Separate backups", "Your database is backed up on its own and can be restored when needed, without affecting other customers."],
+      ["Data in the EU", "The database is stored in data centers in the European Union, GDPR compliant."],
+    ],
     audienceTitle: "Who SDM is for",
-    audienceDesc: "For owners and finance teams who want to know where the company stands at any moment, not only after the month is closed.",
     reasons: [
       {
         title: "You don't start from zero",
@@ -117,8 +117,8 @@ const copy = {
         desc: "An issued invoice is recorded both as a general-ledger entry and as a line in the sales VAT journal. You don't export it or type it in again.",
       },
       {
-        title: "Works in euro",
-        desc: "Euro is the base currency from the moment the year is created. Documents in other currencies are entered at a rate and kept in both currencies.",
+        title: "Ready for SAF-T",
+        desc: "The monthly SAF-T file for the NRA is produced from the documents you have already entered. When the requirement reaches your company, you won't need a separate program or manual preparation.",
       },
       {
         title: "Every amount can be traced",
@@ -171,8 +171,8 @@ const Index = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-background/55 to-background/75"
         />
-        <div className="container relative py-16 lg:py-20">
-          <div className="mx-auto max-w-3xl text-center">
+        <div className="container relative grid items-center gap-12 py-16 lg:grid-cols-[1fr_minmax(0,500px)] lg:py-20">
+          <div className="max-w-xl">
             <span className="inline-flex items-center gap-2 rounded-[3px] border border-brand/40 bg-card/80 px-3 py-1.5 text-[12px] text-primary">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" />
               {t.badge}
@@ -180,8 +180,8 @@ const Index = () => {
             <h1 className="mt-5 font-display text-3xl leading-[1.14] text-primary lg:text-[2.75rem]">
               {t.titleA} <span className="text-brand">{t.titleB}</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-foreground/75">{t.lead}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <p className="mt-4 text-[15px] leading-relaxed text-foreground/75">{t.lead}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild variant="default" size="lg">
                 <Link to="/contact">{t.ctaPrimary}</Link>
               </Button>
@@ -189,18 +189,49 @@ const Index = () => {
                 <Link to="/product">{t.ctaSecondary}</Link>
               </Button>
             </div>
-            <p className="mt-4 text-[13px] text-muted-foreground">{t.note}</p>
+          </div>
+          <HeroFlow />
+        </div>
+      </section>
+
+      {/* Why SDM */}
+      <section className="py-20">
+        <div className="container">
+          <SectionHeading title={t.whyTitle} />
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {t.reasons.map(({ title, desc }, i) => {
+              const Icon = reasonIcons[i];
+              return (
+                <div key={title} className="flex gap-4 border-t border-border pt-6">
+                  <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand" />
+                  <div>
+                    <h3 className="mb-2 font-semibold">{title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <TrustBar />
+      {/* Modules */}
+      <section className="bg-section py-20">
+        <div className="container">
+          <SectionHeading title={t.modulesTitle} />
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {modules.map((m) => (
+              <ModuleCard key={m.title} icon={m.icon} title={m.title} value={m.value} />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* From document to declaration */}
       <section className="py-20">
         <div className="container">
-          <SectionHeading align="center" eyebrow={t.flowEyebrow} title={t.flowTitle} />
-          <ol className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading title={t.flowTitle} />
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {t.flow.map(([title, desc], i) => (
               <li key={title}>
                 <span className="num-badge">{i + 1}</span>
@@ -212,54 +243,29 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Modules */}
-      <section className="bg-section py-20">
-        <div className="container">
-          <SectionHeading
-            align="center"
-            eyebrow={t.modulesEyebrow}
-            title={t.modulesTitle}
-            description={t.modulesDesc}
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {modules.map((m) => (
-              <ModuleCard key={m.title} icon={m.icon} title={m.title} value={m.value} />
+      {/* Tenant isolation */}
+      <section className="bg-primary-dark py-20">
+        <div className="container grid gap-12 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <h2 className="font-display text-3xl leading-tight text-primary-foreground">{t.isoTitle}</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-primary-foreground/75">{t.isoDesc}</p>
+          </div>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {t.isoPoints.map(([title, desc]) => (
+              <div key={title} className="border-t border-primary-foreground/20 pt-5">
+                <dt className="font-semibold text-primary-foreground">{title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-primary-foreground/70">{desc}</dd>
+              </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why SDM */}
-      <section className="py-20">
-        <div className="container">
-          <SectionHeading align="center" eyebrow={t.whyEyebrow} title={t.whyTitle} description={t.whyDesc} />
-          <div className="mx-auto mt-12 grid max-w-5xl gap-x-10 gap-y-8 sm:grid-cols-2">
-            {t.reasons.map(({ title, desc }, i) => {
-              const Icon = reasonIcons[i];
-              return (
-                <div key={title} className="flex gap-4 border-t border-border pt-6">
-                  <Icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand" />
-                  <div>
-                    <h4 className="mb-2 font-semibold">{title}</h4>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* Audiences */}
       <section className="bg-section py-20">
         <div className="container">
-          <SectionHeading
-            align="center"
-            eyebrow={t.audienceEyebrow}
-            title={t.audienceTitle}
-            description={t.audienceDesc}
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <SectionHeading title={t.audienceTitle} />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {t.audiences.map(({ title, desc }, i) => {
               const Icon = audienceIcons[i];
               return (

@@ -45,7 +45,7 @@ const copy = {
     submit: "Заявете ранен достъп",
     formFooter: "Отговаряме в рамките на един работен ден. Без автоматизирани последователности, реален разговор с екипа.",
     submittedHeading: "Заявката е получена.",
-    submittedText: "Ще се свържем с вас в рамките на един работен ден. За спешни въпроси: support@smartdatamanagement.com",
+    submittedText: "Ще се свържем с вас в рамките на един работен ден. За спешни въпроси: info@sdata.bg",
   },
   en: {
     eyebrow: "Limited early access",
@@ -81,7 +81,7 @@ const copy = {
     submit: "Request early access",
     formFooter: "We respond within one business day. No automated sequences, a real conversation with the team.",
     submittedHeading: "Your request has been received.",
-    submittedText: "We'll be in touch within one business day. For urgent matters: support@smartdatamanagement.com",
+    submittedText: "We'll be in touch within one business day. For urgent matters: info@sdata.bg",
   },
 };
 

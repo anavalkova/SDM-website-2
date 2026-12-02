@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import CookieConsent from "@/components/CookieConsent";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   return (
@@ -9,7 +8,6 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      <CookieConsent />
     </div>
   );
 };

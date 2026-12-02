@@ -5,7 +5,6 @@ import { useT } from "@/i18n/LanguageProvider";
 
 const copy = {
   bg: {
-    eyebrow: "Как работи",
     heading: "Как да започнете",
     intro: "Четири стъпки от първия контакт до първия издаден документ.",
     faqHeading: "Често задавани въпроси",
@@ -13,7 +12,7 @@ const copy = {
       {
         step: 1,
         title: "Свържете се с нас",
-        desc: "Пишете ни през формата за контакт. Ще се свържем с вас, ще ви покажем системата и ще създадем акаунта ви.",
+        desc: "Пишете ни на info@sdata.bg. Ще се свържем с вас, ще ви покажем системата и ще създадем акаунта ви.",
       },
       {
         step: 2,
@@ -42,12 +41,11 @@ const copy = {
       },
       {
         q: "Как получавам поддръжка?",
-        a: "Пишете ни на имейл или през формата за контакт. Отговаряме в рамките на един работен ден.",
+        a: "Пишете ни на info@sdata.bg и ще се свържем с вас.",
       },
     ],
   },
   en: {
-    eyebrow: "How it works",
     heading: "How to get started",
     intro: "Four steps from first contact to your first issued document.",
     faqHeading: "Frequently asked questions",
@@ -55,7 +53,7 @@ const copy = {
       {
         step: 1,
         title: "Get in touch",
-        desc: "Write to us through the contact form. We will get in touch, show you the system and create your account.",
+        desc: "Write to us at info@sdata.bg. We will get in touch, show you the system and create your account.",
       },
       {
         step: 2,
@@ -84,7 +82,7 @@ const copy = {
       },
       {
         q: "How do I get support?",
-        a: "Write to us by email or through the contact form. We reply within one business day.",
+        a: "Write to us at info@sdata.bg and we'll get back to you.",
       },
     ],
   },
@@ -98,8 +96,7 @@ const GetStarted = () => {
     <Layout>
       <section className="bg-primary-dark">
         <div className="container py-10">
-          <span className="eyebrow text-primary-foreground/55">{t.eyebrow}</span>
-          <h1 className="mt-2 font-display text-3xl leading-tight text-primary-foreground">
+          <h1 className="font-display text-3xl leading-tight text-primary-foreground">
             {t.heading}
           </h1>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-primary-foreground/75">
